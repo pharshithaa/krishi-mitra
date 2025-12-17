@@ -405,7 +405,7 @@ const CropRecommendation: React.FC = () => {
         growingSeason: t('crop_recommendation.fallback.growing_season'),
         waterRequirement: "Medium" as const,
         specialNotes: t('crop_recommendation.fallback.special_notes'),
-        benefits: t('crop_recommendation.fallback.benefits', { returnObjects: true })
+        benefits: (t('crop_recommendation.fallback.benefits', { returnObjects: true }) as string[]) || ["ML model recommendation", "Suitable for your soil conditions"]
       };
 
       setRecommendation({
@@ -700,7 +700,7 @@ const CropRecommendation: React.FC = () => {
                     <div className="bg-green-50 p-4 rounded-lg">
                       <h4 className="font-medium text-green-800 mb-2">{t('crop_recommendation.farming_recommendations')}</h4>
                       <ul className="text-sm text-green-700 space-y-1">
-                        {t('crop_recommendation.farming_tips', { returnObjects: true }).map((tip, index) => (
+                        {(t('crop_recommendation.farming_tips', { returnObjects: true }) as string[]).map((tip, index) => (
                           <li key={index}>• {tip}</li>
                         ))}
                       </ul>

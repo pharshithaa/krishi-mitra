@@ -230,6 +230,28 @@
       "flowering": "फूल",
       "fruiting": "फल",
       "maturity": "परिपक्वता"
+    },
+    "empty_state": {
+      "title": "अभी तक कोई सिफारिश नहीं",
+      "description": "अपनी फसल और मिट्टी की जानकारी वाले फ़ॉर्म को भरें ताकि आपकी विशिष्ट परिस्थितियों के अनुरूप व्यक्तिगत उर्वरक सिफारिशें मिल सकें।",
+      "benefits": {
+        "optimized_nutrition": {
+          "title": "अनुकूलित पोषण",
+          "description": "आपकी फसल की आवश्यकता के अनुसार"
+        },
+        "economic_benefits": {
+          "title": "आर्थिक लाभ",
+          "description": "बर्बादी और लागत कम करें"
+        },
+        "sustainable_practices": {
+          "title": "सतत अभ्यास",
+          "description": "पर्यावरण के अनुकूल"
+        },
+        "higher_yields": {
+          "title": "उच्च उत्पादन",
+          "description": "फसल उत्पादन अधिकतम करें"
+        }
+      }
     }
   },
   "crop_recommendation": {

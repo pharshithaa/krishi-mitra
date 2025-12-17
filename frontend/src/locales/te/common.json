@@ -215,6 +215,28 @@
       "flowering": "పుష్పం",
       "fruiting": "ఫలం",
       "maturity": "పరిపక్వత"
+    },
+    "empty_state": {
+      "title": "ఇంకా సిఫార్సులు లేవు",
+      "description": "మీ ప్రత్యేక పరిస్థితులకు అనుగుణంగా వ్యక్తిగత ఎరువుల సిఫార్సులను పొందడానికి పంట మరియు నేల సమాచార ఫారాన్ని పూర్తి చేయండి.",
+      "benefits": {
+        "optimized_nutrition": {
+          "title": "అనుకూల పోషణ",
+          "description": "మీ పంట అవసరాలకు సరిపోయే విధంగా"
+        },
+        "economic_benefits": {
+          "title": "ఆర్థిక ప్రయోజనాలు",
+          "description": "వృథా మరియు ఖర్చులను తగ్గించండి"
+        },
+        "sustainable_practices": {
+          "title": "సుస్థిర పద్ధతులు",
+          "description": "పర్యావరణానికి అనుకూలంగా"
+        },
+        "higher_yields": {
+          "title": "అధిక దిగుబడులు",
+          "description": "పంట ఉత్పత్తిని గరిష్ఠం చేయండి"
+        }
+      }
     }
   },
   "crop_recommendation": {

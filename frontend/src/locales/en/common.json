@@ -230,6 +230,28 @@
       "flowering": "Flowering",
       "fruiting": "Fruiting",
       "maturity": "Maturity"
+    },
+    "empty_state": {
+      "title": "No Recommendations Yet",
+      "description": "Fill out the crop and soil information form to receive personalized fertilizer recommendations based on your specific conditions.",
+      "benefits": {
+        "optimized_nutrition": {
+          "title": "Optimized Nutrition",
+          "description": "Tailored to your crop needs"
+        },
+        "economic_benefits": {
+          "title": "Economic Benefits",
+          "description": "Reduce waste and costs"
+        },
+        "sustainable_practices": {
+          "title": "Sustainable Practices",
+          "description": "Environmentally friendly"
+        },
+        "higher_yields": {
+          "title": "Higher Yields",
+          "description": "Maximize crop production"
+        }
+      }
     }
   },
   "crop_recommendation": {

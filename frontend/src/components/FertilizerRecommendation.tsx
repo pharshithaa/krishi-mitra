@@ -51,6 +51,13 @@ const FertilizerRecommendation: React.FC = () => {
   const [phosphorous, setPhosphorous] = useState<string>(""); // P
   const [potassium, setPotassium] = useState<string>(""); // K
 
+  const emptyStateBenefits = [
+    "optimized_nutrition",
+    "economic_benefits",
+    "sustainable_practices",
+    "higher_yields"
+  ] as const;
+
   const cropOptions = [
     "Maize",
     "Sugarcane",
@@ -562,41 +569,25 @@ const FertilizerRecommendation: React.FC = () => {
               />
             </div>
             <h3 className="text-xl font-medium text-gray-700 mb-2">
-              No Recommendations Yet
+              {t("fertilizer_recommendation.empty_state.title")}
             </h3>
             <p className="text-gray-500 mb-6 max-w-md">
-              Fill out the crop and soil information form to receive personalized 
-              fertilizer recommendations based on your specific conditions.
+              {t("fertilizer_recommendation.empty_state.description")}
             </p>
             <div className="grid grid-cols-2 gap-4 text-left w-full max-w-md">
-              <div className="flex items-start">
-                <CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5" />
-                <div>
-                  <p className="text-sm font-medium">Optimized Nutrition</p>
-                  <p className="text-xs text-gray-500">Tailored to your crop needs</p>
+              {emptyStateBenefits.map((benefitKey) => (
+                <div key={benefitKey} className="flex items-start">
+                  <CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5" />
+                  <div>
+                    <p className="text-sm font-medium">
+                      {t(`fertilizer_recommendation.empty_state.benefits.${benefitKey}.title`)}
+                    </p>
+                    <p className="text-xs text-gray-500">
+                      {t(`fertilizer_recommendation.empty_state.benefits.${benefitKey}.description`)}
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className="flex items-start">
-                <CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5" />
-                <div>
-                  <p className="text-sm font-medium">Economic Benefits</p>
-                  <p className="text-xs text-gray-500">Reduce waste and costs</p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5" />
-                <div>
-                  <p className="text-sm font-medium">Sustainable Practices</p>
-                  <p className="text-xs text-gray-500">Environmentally friendly</p>
-                </div>
-              </div>
-              <div className="flex items-start">
-                <CheckCircle className="w-5 h-5 text-green-500 mr-2 mt-0.5" />
-                <div>
-                  <p className="text-sm font-medium">Higher Yields</p>
-                  <p className="text-xs text-gray-500">Maximize crop production</p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         )}

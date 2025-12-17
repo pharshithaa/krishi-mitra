@@ -1,145 +1,225 @@
+import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { Sprout, Target, Users, Award } from "lucide-react";
+import {
+  Leaf,
+  Target,
+  Heart,
+  Award,
+  ArrowRight,
+  Globe,
+  Sprout,
+  BookOpen,
+  Cpu,
+} from "lucide-react";
+
+const principles = [
+  {
+    icon: Heart,
+    title: "User-Centric Design",
+    description:
+      "Designed with simplicity and clarity to support users with varying technical backgrounds.",
+  },
+  {
+    icon: Sprout,
+    title: "Sustainability Awareness",
+    description:
+      "Encourages informed and responsible use of agricultural resources.",
+  },
+  {
+    icon: Globe,
+    title: "Accessibility",
+    description:
+      "Explores how technology can be made approachable for farms of all scales.",
+  },
+  {
+    icon: Award,
+    title: "Responsible AI",
+    description:
+      "Focuses on ethical and transparent use of AI in real-world applications.",
+  },
+];
 
 const About = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Navbar */}
-      <nav className="border-b bg-white sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-          <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate("/")}>
-            <Sprout className="h-8 w-8 text-green-600" />
-            <span className="text-2xl font-bold text-green-800">Krishimitra</span>
-          </div>
-          <div className="flex gap-4">
-            <Button variant="ghost" onClick={() => navigate("/")}>
-              Home
+    <div className="min-h-screen bg-background">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
+        <div className="container mx-auto px-6 h-16 flex items-center justify-between">
+          <button
+            onClick={() => navigate("/")}
+            className="flex items-center gap-2"
+          >
+            <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center">
+              <Leaf className="w-5 h-5 text-primary" />
+            </div>
+            <span className="font-semibold text-xl text-foreground">
+              Krishimitra
+            </span>
+          </button>
+          <div className="flex items-center gap-4">
+            <Button variant="ghost" onClick={() => navigate("/about")}>
+              About
             </Button>
-            <Button onClick={() => navigate("/auth")}>
-              Get Started
+            <Button variant="ghost" onClick={() => navigate("/auth")}>
+              Sign in
+            </Button>
+            <Button onClick={() => navigate("/register")}>
+              Try Prototype
             </Button>
           </div>
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section className="bg-gradient-to-r from-green-600 to-green-700 text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl font-bold mb-6">About Krishimitra</h1>
-          <p className="text-xl max-w-3xl mx-auto">
-            Empowering farmers with cutting-edge technology to make informed decisions 
-            and achieve sustainable agricultural success
+      {/* Hero */}
+      <section className="pt-32 pb-16 px-6">
+        <div className="container mx-auto text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-secondary text-primary text-sm font-medium mb-6">
+            <BookOpen className="w-4 h-4" />
+            About the Project
+          </div>
+          <h1 className="text-5xl lg:text-6xl font-semibold text-foreground mb-6">
+            Exploring AI for{" "}
+            <span className="text-primary">Smarter Agriculture</span>
+          </h1>
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
+            Krishimitra is a student-developed academic project that explores how
+            artificial intelligence and data-driven insights can support better
+            decision-making in agriculture.
           </p>
         </div>
       </section>
 
-      {/* Mission Section */}
-      <section className="container mx-auto px-4 py-16">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <Target className="h-8 w-8 text-green-600" />
-              <h2 className="text-3xl font-bold">Our Mission</h2>
+      {/* Project Objective */}
+      <section className="py-16 px-6 bg-secondary/30">
+        <div className="container mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center">
+                  <Target className="w-6 h-6 text-primary" />
+                </div>
+                <h2 className="text-3xl font-semibold text-foreground">
+                  Project Objective
+                </h2>
+              </div>
+              <p className="text-lg text-muted-foreground mb-6">
+                The objective of Krishimitra is to design and prototype an
+                AI-powered agriculture support system that addresses real-world
+                farming challenges.
+              </p>
+              <p className="text-muted-foreground">
+                This project focuses on applying machine learning concepts,
+                building a user-friendly interface, and integrating frontend,
+                backend, and AI components into a single functional prototype.
+              </p>
             </div>
-            <p className="text-lg text-gray-700 mb-4">
-              Krishimitra is dedicated to transforming agriculture through innovative technology. 
-              We provide farmers with real-time insights, predictive analytics, and actionable 
-              recommendations to optimize crop health and maximize yields.
-            </p>
-            <p className="text-lg text-gray-700">
-              Our platform combines AI, machine learning, and agricultural expertise to deliver 
-              a comprehensive solution for modern farming challenges.
-            </p>
-          </div>
-          <div className="bg-white p-8 rounded-lg shadow-lg">
-            <h3 className="text-2xl font-semibold mb-6">What We Offer</h3>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <div className="bg-green-100 p-2 rounded">
-                  <Sprout className="h-5 w-5 text-green-600" />
+
+            {/* What the project demonstrates */}
+            <Card className="shadow-elevated">
+              <CardContent className="p-8 space-y-4">
+                <div className="flex items-center gap-3">
+                  <Cpu className="w-6 h-6 text-primary" />
+                  <span className="text-muted-foreground">
+                    AI-based crop disease detection (prototype-level)
+                  </span>
                 </div>
-                <div>
-                  <h4 className="font-semibold">Disease Detection</h4>
-                  <p className="text-gray-600">AI-powered plant disease identification</p>
+                <div className="flex items-center gap-3">
+                  <Globe className="w-6 h-6 text-primary" />
+                  <span className="text-muted-foreground">
+                    Risk assessment using external and environmental data
+                  </span>
                 </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <div className="bg-green-100 p-2 rounded">
-                  <Target className="h-5 w-5 text-green-600" />
+                <div className="flex items-center gap-3">
+                  <Sprout className="w-6 h-6 text-primary" />
+                  <span className="text-muted-foreground">
+                    Focus on sustainable and informed farming practices
+                  </span>
                 </div>
-                <div>
-                  <h4 className="font-semibold">Risk Assessment</h4>
-                  <p className="text-gray-600">Real-time weather and crop risk analysis</p>
+                <div className="flex items-center gap-3">
+                  <Award className="w-6 h-6 text-primary" />
+                  <span className="text-muted-foreground">
+                    Practical application of full-stack development concepts
+                  </span>
                 </div>
-              </li>
-              <li className="flex items-start gap-3">
-                <div className="bg-green-100 p-2 rounded">
-                  <Award className="h-5 w-5 text-green-600" />
-                </div>
-                <div>
-                  <h4 className="font-semibold">Expert Recommendations</h4>
-                  <p className="text-gray-600">Data-driven fertilizer and treatment advice</p>
-                </div>
-              </li>
-            </ul>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
 
-      {/* Values Section */}
-      <section className="bg-white py-16">
-        <div className="container mx-auto px-4">
-          <h2 className="text-3xl font-bold text-center mb-12">Our Values</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Users className="h-8 w-8 text-green-600" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Farmer-Centric</h3>
-              <p className="text-gray-600">
-                Every feature is designed with the farmer's needs in mind
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Target className="h-8 w-8 text-green-600" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Innovation</h3>
-              <p className="text-gray-600">
-                Constantly evolving with the latest agricultural technology
-              </p>
-            </div>
-            <div className="text-center">
-              <div className="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
-                <Award className="h-8 w-8 text-green-600" />
-              </div>
-              <h3 className="text-xl font-semibold mb-2">Sustainability</h3>
-              <p className="text-gray-600">
-                Promoting practices that benefit both farmers and the environment
-              </p>
-            </div>
+      {/* Principles */}
+      <section className="py-16 px-6">
+        <div className="container mx-auto">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-semibold text-foreground mb-4">
+              Project Principles
+            </h2>
+            <p className="text-muted-foreground max-w-2xl mx-auto">
+              The following principles guided the design and development of this
+              academic project.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {principles.map((item, i) => (
+              <Card
+                key={i}
+                className="shadow-card hover:shadow-elevated transition-shadow"
+              >
+                <CardContent className="p-6 text-center">
+                  <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                    <item.icon className="w-7 h-7 text-primary" />
+                  </div>
+                  <h3 className="text-lg font-semibold text-foreground mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {item.description}
+                  </p>
+                </CardContent>
+              </Card>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="bg-green-600 text-white py-16">
-        <div className="container mx-auto px-4 text-center">
-          <h2 className="text-3xl font-bold mb-4">Join the Krishimitra Community</h2>
-          <p className="text-xl mb-8">Start making smarter farming decisions today</p>
-          <Button size="lg" variant="secondary" onClick={() => navigate("/auth")}>
-            Get Started Free
-          </Button>
+      {/* CTA */}
+      <section className="py-16 px-6">
+        <div className="container mx-auto">
+          <div className="gradient-hero rounded-3xl p-12 text-center text-primary-foreground">
+            <h2 className="text-3xl font-semibold mb-4">
+              Explore the Project
+            </h2>
+            <p className="text-primary-foreground/80 mb-8 max-w-xl mx-auto">
+              This platform represents an academic exploration of how AI can be
+              applied to agriculture-related challenges.
+            </p>
+            <Button
+              size="xl"
+              variant="secondary"
+              onClick={() => navigate("/register")}
+              className="bg-card text-primary hover:bg-card/90"
+            >
+              View Prototype
+              <ArrowRight className="w-5 h-5 ml-2" />
+            </Button>
+          </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-gray-900 text-white py-8">
-        <div className="container mx-auto px-4 text-center">
-          <p>&copy; 2024 Krishimitra. All rights reserved.</p>
+      <footer className="py-8 px-6 border-t border-border">
+        <div className="container mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <Leaf className="w-5 h-5 text-primary" />
+            <span className="font-semibold text-foreground">Krishimitra</span>
+          </div>
+          <p className="text-sm text-muted-foreground">
+            Academic Project • AI & Sustainable Agriculture
+          </p>
         </div>
       </footer>
     </div>
