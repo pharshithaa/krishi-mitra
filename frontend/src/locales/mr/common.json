@@ -220,6 +220,8 @@
   "crop_recommendation": {
     "title": "माती आणि हवामान माहिती",
     "description": "वैयक्तिक पीक शिफारशीसाठी आपल्या शेताची परिस्थिती प्रविष्ट करा",
+    "soil_nutrients": "मातीचे पोषक तत्व",
+    "environmental_conditions": "पर्यावरणीय परिस्थिती",
     "nitrogen": "नायट्रोजन (N)",
     "phosphorus": "फॉस्फरस (P)",
     "potassium": "पोटॅशियम (K)",

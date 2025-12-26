@@ -8,6 +8,7 @@ import { Upload, ImagePlus, CheckCircle, Info, AlertCircle } from "lucide-react"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useToast } from "@/components/ui/use-toast";
 import { useTranslation } from "react-i18next";
+import { getApiBase, getFileUploadHeaders } from "@/utils/api";
 
 interface DetectionResult {
   class: string;
@@ -342,7 +343,7 @@ const DiseaseDetection: React.FC = () => {
   const [result, setResult] = useState<DetectionResult | null>(null);
   const { toast } = useToast();
   const { t } = useTranslation();
-  const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000";
+  const API_BASE = getApiBase();
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -384,9 +385,7 @@ const DiseaseDetection: React.FC = () => {
 
       const response = await fetch(`${API_BASE}/crop_disease/detect-disease`, {
         method: "POST",
-        headers: {
-          "Authorization": `Bearer ${token}`,
-        },
+        headers: getFileUploadHeaders(token),
         body: formData,
       });
 

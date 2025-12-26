@@ -220,6 +220,8 @@
   "crop_recommendation": {
     "title": "மண் மற்றும் காலநிலை தகவல்",
     "description": "தனிப்பட்ட பயிர் பரிந்துரைக்காக உங்கள் வயல் நிலைமைகளை உள்ளிடவும்",
+    "soil_nutrients": "மண் ஊட்டச்சத்துக்கள்",
+    "environmental_conditions": "சுற்றுச்சூழல் நிலைமைகள்",
     "nitrogen": "நைட்ரஜன் (N)",
     "phosphorus": "பாஸ்பரஸ் (P)",
     "potassium": "பொட்டாசியம் (K)",

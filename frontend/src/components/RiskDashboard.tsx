@@ -5,6 +5,7 @@ import { Progress } from "@/components/ui/progress";
 import { Thermometer, Droplets, Wind, AlertTriangle, CloudRain } from "lucide-react";
 import { BarChart, Bar, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid, Cell } from "recharts";
 import { useTranslation } from "react-i18next";
+import { getApiBase, getAuthHeaders } from "@/utils/api";
 
 interface RiskDashboardProps {
   location: string;
@@ -186,7 +187,7 @@ const WeatherCard: React.FC<{ title: string; value: string; icon: React.ReactNod
 
 const RiskDashboard: React.FC<RiskDashboardProps> = ({ location }) => {
   const { t } = useTranslation();
-  const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000";
+  const API_BASE = getApiBase();
   const [weather, setWeather] = useState<{
     temperature?: number;
     humidity?: number;
@@ -250,7 +251,7 @@ const RiskDashboard: React.FC<RiskDashboardProps> = ({ location }) => {
         const token = localStorage.getItem("access_token");
         if (!token) return;
         const res = await fetch(`${API_BASE}/auth/user/me`, {
-          headers: { Accept: "application/json", Authorization: `Bearer ${token}` },
+          headers: getAuthHeaders(token, { Accept: "application/json" }),
         });
         const data = await res.json();
         if (res.ok && Array.isArray(data?.primary_crops)) {

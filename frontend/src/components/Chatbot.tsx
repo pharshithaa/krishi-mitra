@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { useTranslation } from 'react-i18next';
 import { Bot, User, Loader2, AlertCircle } from 'lucide-react';
 import { useToast } from '@/components/ui/use-toast';
+import { getApiBase, getAuthHeaders } from '@/utils/api';
 
 interface ChatMessage {
   role: 'user' | 'assistant';
@@ -119,10 +120,7 @@ const Chatbot: React.FC<ChatbotProps> = ({ lang }) => {
       const token = localStorage.getItem('access_token');
       const response = await fetch(`${API_BASE}/api/v1/rag/query`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
+        headers: getAuthHeaders(token),
         body: JSON.stringify({
           query: userMessage.content,
           top_k: 5,

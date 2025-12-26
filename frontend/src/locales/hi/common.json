@@ -257,6 +257,8 @@
   "crop_recommendation": {
     "title": "मिट्टी और जलवायु की जानकारी",
     "description": "व्यक्तिगत फसल सिफारिश के लिए अपनी खेत की स्थितियां दर्ज करें",
+    "soil_nutrients": "मिट्टी के पोषक तत्व",
+    "environmental_conditions": "पर्यावरणीय स्थितियां",
     "nitrogen": "नाइट्रोजन (N)",
     "phosphorus": "फास्फोरस (P)",
     "potassium": "पोटेशियम (K)",

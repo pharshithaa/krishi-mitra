@@ -9,6 +9,7 @@ import { Slider } from "@/components/ui/slider";
 import { CheckCircle, AlertCircle } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { useTranslation } from "react-i18next";
+import { getApiBase, getAuthHeaders } from "@/utils/api";
 
 interface SoilNutrient {
   name: string;
@@ -35,7 +36,7 @@ interface FertilizerRecommendation {
 const FertilizerRecommendation: React.FC = () => {
   const { toast } = useToast();
   const { t } = useTranslation();
-  const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000";
+  const API_BASE = getApiBase();
   const [cropType, setCropType] = useState("");
   const [soilType, setSoilType] = useState("");
   const [growthStage, setGrowthStage] = useState("");
@@ -232,11 +233,7 @@ const FertilizerRecommendation: React.FC = () => {
       const token = localStorage.getItem("access_token");
       const res = await fetch(`${API_BASE}/fertilizer_predict/predict`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
+        headers: getAuthHeaders(token, { Accept: "application/json" }),
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => ({}));
@@ -292,76 +289,92 @@ const FertilizerRecommendation: React.FC = () => {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="crop-type">{t('fertilizer_recommendation.crop_type')}</Label>
-              <Select value={cropType} onValueChange={setCropType}>
-                <SelectTrigger id="crop-type">
-                  <SelectValue placeholder={t('fertilizer_recommendation.select_crop')} />
-                </SelectTrigger>
-                <SelectContent>
-                  {cropOptions.map((crop) => (
-                    <SelectItem key={crop} value={crop}>{crop}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+          <form className="space-y-6">
+            {/* Crop & Soil Information Section */}
+            <div>
+              <h3 className="text-sm font-medium text-muted-foreground mb-4">Crop & Soil Information</h3>
+              <div className="space-y-4">
+                <div className="space-y-2">
+                  <Label htmlFor="crop-type">{t('fertilizer_recommendation.crop_type')}</Label>
+                  <Select value={cropType} onValueChange={setCropType}>
+                    <SelectTrigger id="crop-type">
+                      <SelectValue placeholder={t('fertilizer_recommendation.select_crop')} />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {cropOptions.map((crop) => (
+                        <SelectItem key={crop} value={crop}>{crop}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="soil-type">{t('fertilizer_recommendation.soil_type')}</Label>
-              <Select value={soilType} onValueChange={setSoilType}>
-                <SelectTrigger id="soil-type">
-                  <SelectValue placeholder={t('fertilizer_recommendation.select_soil_type')} />
-                </SelectTrigger>
-                <SelectContent>
-                  {soilOptions.map((soil) => (
-                    <SelectItem key={soil} value={soil}>{soil}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                  <div className="space-y-2 flex flex-col h-full">
+                    <Label htmlFor="soil-type" className="min-h-[40px] break-words leading-tight">{t('fertilizer_recommendation.soil_type')}</Label>
+                    <Select value={soilType} onValueChange={setSoilType}>
+                      <SelectTrigger id="soil-type" className="w-full">
+                        <SelectValue placeholder={t('fertilizer_recommendation.select_soil_type')} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {soilOptions.map((soil) => (
+                          <SelectItem key={soil} value={soil}>{soil}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="growth-stage">{t('fertilizer_recommendation.growth_stage')}</Label>
-              <Select value={growthStage} onValueChange={setGrowthStage}>
-                <SelectTrigger id="growth-stage">
-                  <SelectValue placeholder={t('fertilizer_recommendation.select_growth_stage')} />
-                </SelectTrigger>
-                <SelectContent>
-                  {growthStageOptions.map((stage) => (
-                    <SelectItem key={stage} value={stage}>{stage}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="temp">{t('fertilizer_recommendation.temperature')}</Label>
-                <Input id="temp" type="number" step="0.1" value={temperature} onChange={(e) => setTemperature(e.target.value)} placeholder="e.g., 28" />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="humidity">{t('fertilizer_recommendation.humidity')}</Label>
-                <Input id="humidity" type="number" step="0.1" value={humidity} onChange={(e) => setHumidity(e.target.value)} placeholder="e.g., 65" />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="moisture">{t('fertilizer_recommendation.soil_moisture')}</Label>
-                <Input id="moisture" type="number" step="0.1" value={moisture} onChange={(e) => setMoisture(e.target.value)} placeholder="e.g., 40" />
+                  <div className="space-y-2 flex flex-col h-full">
+                    <Label htmlFor="growth-stage" className="min-h-[40px] break-words leading-tight">{t('fertilizer_recommendation.growth_stage')}</Label>
+                    <Select value={growthStage} onValueChange={setGrowthStage}>
+                      <SelectTrigger id="growth-stage" className="w-full">
+                        <SelectValue placeholder={t('fertilizer_recommendation.select_growth_stage')} />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {growthStageOptions.map((stage) => (
+                          <SelectItem key={stage} value={stage}>{stage}</SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="n">{t('fertilizer_recommendation.nitrogen')}</Label>
-                <Input id="n" type="number" step="0.1" value={nitrogen} onChange={(e) => setNitrogen(e.target.value)} placeholder="e.g., 90" />
+            {/* Environmental Conditions Section */}
+            <div>
+              <h3 className="text-sm font-medium text-muted-foreground mb-4">Environmental Conditions</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+                <div className="space-y-2 flex flex-col h-full">
+                  <Label htmlFor="temp" className="min-h-[40px] break-words leading-tight">{t('fertilizer_recommendation.temperature')}</Label>
+                  <Input id="temp" type="number" step="0.1" value={temperature} onChange={(e) => setTemperature(e.target.value)} placeholder="e.g., 28" className="w-full" />
+                </div>
+                <div className="space-y-2 flex flex-col h-full">
+                  <Label htmlFor="humidity" className="min-h-[40px] break-words leading-tight">{t('fertilizer_recommendation.humidity')}</Label>
+                  <Input id="humidity" type="number" step="0.1" value={humidity} onChange={(e) => setHumidity(e.target.value)} placeholder="e.g., 65" className="w-full" />
+                </div>
+                <div className="space-y-2 flex flex-col h-full">
+                  <Label htmlFor="moisture" className="min-h-[40px] break-words leading-tight">{t('fertilizer_recommendation.soil_moisture')}</Label>
+                  <Input id="moisture" type="number" step="0.1" value={moisture} onChange={(e) => setMoisture(e.target.value)} placeholder="e.g., 40" className="w-full" />
+                </div>
               </div>
-              <div className="space-y-2">
-                <Label htmlFor="p">{t('fertilizer_recommendation.phosphorous')}</Label>
-                <Input id="p" type="number" step="0.1" value={phosphorous} onChange={(e) => setPhosphorous(e.target.value)} placeholder="e.g., 42" />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="k">{t('fertilizer_recommendation.potassium')}</Label>
-                <Input id="k" type="number" step="0.1" value={potassium} onChange={(e) => setPotassium(e.target.value)} placeholder="e.g., 37" />
+            </div>
+
+            {/* Soil Nutrients Section */}
+            <div>
+              <h3 className="text-sm font-medium text-muted-foreground mb-4">Soil Nutrients</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+                <div className="space-y-2 flex flex-col h-full">
+                  <Label htmlFor="n" className="min-h-[40px] break-words leading-tight">{t('fertilizer_recommendation.nitrogen')}</Label>
+                  <Input id="n" type="number" step="0.1" value={nitrogen} onChange={(e) => setNitrogen(e.target.value)} placeholder="e.g., 90" className="w-full" />
+                </div>
+                <div className="space-y-2 flex flex-col h-full">
+                  <Label htmlFor="p" className="min-h-[40px] break-words leading-tight">{t('fertilizer_recommendation.phosphorous')}</Label>
+                  <Input id="p" type="number" step="0.1" value={phosphorous} onChange={(e) => setPhosphorous(e.target.value)} placeholder="e.g., 42" className="w-full" />
+                </div>
+                <div className="space-y-2 flex flex-col h-full">
+                  <Label htmlFor="k" className="min-h-[40px] break-words leading-tight">{t('fertilizer_recommendation.potassium')}</Label>
+                  <Input id="k" type="number" step="0.1" value={potassium} onChange={(e) => setPotassium(e.target.value)} placeholder="e.g., 37" className="w-full" />
+                </div>
               </div>
             </div>
 

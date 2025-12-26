@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { CheckCircle, Sprout, Droplets, Thermometer, Calendar } from "lucide-react";
 import { useToast } from "@/components/ui/use-toast";
 import { useTranslation } from "react-i18next";
+import { getApiBase, getAuthHeaders } from "@/utils/api";
 
 interface CropRecommendationResult {
   name: string;
@@ -22,7 +23,7 @@ interface CropRecommendationResult {
 const CropRecommendation: React.FC = () => {
   const { toast } = useToast();
   const { t } = useTranslation();
-  const API_BASE = import.meta.env.VITE_API_BASE || "http://127.0.0.1:8000";
+  const API_BASE = getApiBase();
   
   // Form state
   const [nitrogen, setNitrogen] = useState<string>("");
@@ -384,11 +385,7 @@ const CropRecommendation: React.FC = () => {
       const token = localStorage.getItem("access_token");
       const res = await fetch(`${API_BASE}/crop_predict/predict`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
+        headers: getAuthHeaders(token, { Accept: "application/json" }),
         body: JSON.stringify(payload),
       });
       
@@ -464,89 +461,101 @@ const CropRecommendation: React.FC = () => {
         </CardHeader>
         <CardContent>
           <form className="space-y-4">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="nitrogen">{t('crop_recommendation.nitrogen')}</Label>
-                <Input 
-                  id="nitrogen" 
-                  type="number" 
-                  step="0.1" 
-                  value={nitrogen} 
-                  onChange={(e) => setNitrogen(e.target.value)} 
-                  placeholder="e.g., 90" 
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="phosphorus">{t('crop_recommendation.phosphorus')}</Label>
-                <Input 
-                  id="phosphorus" 
-                  type="number" 
-                  step="0.1" 
-                  value={phosphorus} 
-                  onChange={(e) => setPhosphorus(e.target.value)} 
-                  placeholder="e.g., 42" 
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="potassium">{t('crop_recommendation.potassium')}</Label>
-                <Input 
-                  id="potassium" 
-                  type="number" 
-                  step="0.1" 
-                  value={potassium} 
-                  onChange={(e) => setPotassium(e.target.value)} 
-                  placeholder="e.g., 37" 
-                />
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="temperature">{t('crop_recommendation.temperature')}</Label>
-                <Input 
-                  id="temperature" 
-                  type="number" 
-                  step="0.1" 
-                  value={temperature} 
-                  onChange={(e) => setTemperature(e.target.value)} 
-                  placeholder="e.g., 28" 
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="humidity">{t('crop_recommendation.humidity')}</Label>
-                <Input 
-                  id="humidity" 
-                  type="number" 
-                  step="0.1" 
-                  value={humidity} 
-                  onChange={(e) => setHumidity(e.target.value)} 
-                  placeholder="e.g., 65" 
-                />
+            {/* Soil Nutrients - 3 columns */}
+            <div>
+              <h3 className="text-sm font-medium text-muted-foreground mb-3">{t('crop_recommendation.soil_nutrients') || 'Soil Nutrients'}</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
+                <div className="space-y-2 flex flex-col h-full">
+                  <Label htmlFor="nitrogen" className="min-h-[40px] break-words leading-tight">{t('crop_recommendation.nitrogen')}</Label>
+                  <Input 
+                    id="nitrogen" 
+                    type="number" 
+                    step="0.1" 
+                    value={nitrogen} 
+                    onChange={(e) => setNitrogen(e.target.value)} 
+                    placeholder="e.g., 90"
+                    className="w-full"
+                  />
+                </div>
+                <div className="space-y-2 flex flex-col h-full">
+                  <Label htmlFor="phosphorus" className="min-h-[40px] break-words leading-tight">{t('crop_recommendation.phosphorus')}</Label>
+                  <Input 
+                    id="phosphorus" 
+                    type="number" 
+                    step="0.1" 
+                    value={phosphorus} 
+                    onChange={(e) => setPhosphorus(e.target.value)} 
+                    placeholder="e.g., 42"
+                    className="w-full"
+                  />
+                </div>
+                <div className="space-y-2 flex flex-col h-full">
+                  <Label htmlFor="potassium" className="min-h-[40px] break-words leading-tight">{t('crop_recommendation.potassium')}</Label>
+                  <Input 
+                    id="potassium" 
+                    type="number" 
+                    step="0.1" 
+                    value={potassium} 
+                    onChange={(e) => setPotassium(e.target.value)} 
+                    placeholder="e.g., 37"
+                    className="w-full"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="ph">{t('crop_recommendation.soil_ph')}</Label>
-                <Input 
-                  id="ph" 
-                  type="number" 
-                  step="0.1" 
-                  value={ph} 
-                  onChange={(e) => setPh(e.target.value)} 
-                  placeholder="e.g., 6.5" 
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="rainfall">{t('crop_recommendation.rainfall')}</Label>
-                <Input 
-                  id="rainfall" 
-                  type="number" 
-                  step="0.1" 
-                  value={rainfall} 
-                  onChange={(e) => setRainfall(e.target.value)} 
-                  placeholder="e.g., 200" 
-                />
+            {/* Environmental Conditions - 2 columns */}
+            <div>
+              <h3 className="text-sm font-medium text-muted-foreground mb-3">{t('crop_recommendation.environmental_conditions') || 'Environmental Conditions'}</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                <div className="space-y-2 flex flex-col h-full">
+                  <Label htmlFor="temperature" className="min-h-[40px] break-words leading-tight">{t('crop_recommendation.temperature')}</Label>
+                  <Input 
+                    id="temperature" 
+                    type="number" 
+                    step="0.1" 
+                    value={temperature} 
+                    onChange={(e) => setTemperature(e.target.value)} 
+                    placeholder="e.g., 28"
+                    className="w-full"
+                  />
+                </div>
+                <div className="space-y-2 flex flex-col h-full">
+                  <Label htmlFor="humidity" className="min-h-[40px] break-words leading-tight">{t('crop_recommendation.humidity')}</Label>
+                  <Input 
+                    id="humidity" 
+                    type="number" 
+                    step="0.1" 
+                    value={humidity} 
+                    onChange={(e) => setHumidity(e.target.value)} 
+                    placeholder="e.g., 65"
+                    className="w-full"
+                  />
+                </div>
+                <div className="space-y-2 flex flex-col h-full">
+                  <Label htmlFor="ph" className="min-h-[40px] break-words leading-tight">{t('crop_recommendation.soil_ph')}</Label>
+                  <Input 
+                    id="ph" 
+                    type="number" 
+                    step="0.1" 
+                    value={ph} 
+                    onChange={(e) => setPh(e.target.value)} 
+                    placeholder="e.g., 6.5"
+                    className="w-full"
+                  />
+                </div>
+                <div className="space-y-2 flex flex-col h-full">
+                  <Label htmlFor="rainfall" className="min-h-[40px] break-words leading-tight">{t('crop_recommendation.rainfall')}</Label>
+                  <Input 
+                    id="rainfall" 
+                    type="number" 
+                    step="0.1" 
+                    value={rainfall} 
+                    onChange={(e) => setRainfall(e.target.value)} 
+                    placeholder="e.g., 200"
+                    className="w-full"
+                  />
+                </div>
               </div>
             </div>
           </form>

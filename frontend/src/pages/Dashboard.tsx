@@ -23,6 +23,11 @@ const Dashboard = () => {
   
   // Get active tab from URL, default to "risk"
   const activeTab = searchParams.get("tab") || "risk";
+  
+  // Debug: Log active tab
+  useEffect(() => {
+    console.log("Active tab:", activeTab);
+  }, [activeTab]);
 
   // Function to get user's current location
   const getCurrentLocation = async () => {
@@ -99,9 +104,6 @@ const Dashboard = () => {
     checkAuth();
   }, [navigate, API_BASE]);
 
-  const handleTabChange = (value: string) => {
-    setSearchParams({ tab: value });
-  };
 
   if (checking) {
     return (
@@ -140,48 +142,25 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {/* Content */}
-      <div className="p-8 -mt-8">
-        {/* Existing Tabs Section */}
-        <Tabs value={activeTab} onValueChange={handleTabChange} className="w-full">
-          <TabsList className="grid grid-cols-2 md:grid-cols-5 mb-8">
-            <TabsTrigger value="risk" className="text-sm md:text-base">
-              {t('tabs.risk')}
-            </TabsTrigger>
-            <TabsTrigger value="disease" className="text-sm md:text-base">
-              {t('tabs.disease')}
-            </TabsTrigger>
-            <TabsTrigger value="fertilizer" className="text-sm md:text-base">
-              {t('tabs.fertilizer')}
-            </TabsTrigger>
-            <TabsTrigger value="advisory" className="text-sm md:text-base">
-              {t('tabs.advisory')}
-            </TabsTrigger>
-            <TabsTrigger value="chat" className="text-sm md:text-base">
-              {t('tabs.chat')}
-            </TabsTrigger>
-          </TabsList>
+      {/* Separator line with spacing */}
+      <div className="border-t border-border/50 bg-background">
+        <div className="h-1"></div>
+      </div>
 
-          <TabsContent value="risk">
-            <RiskDashboard location={location} />
-          </TabsContent>
-          
-          <TabsContent value="disease">
-            <DiseaseDetection />
-          </TabsContent>
-          
-          <TabsContent value="fertilizer">
-            <FertilizerRecommendation />
-          </TabsContent>
-          
-          <TabsContent value="advisory">
-            <CropRecommendation />
-          </TabsContent>
-          
-          <TabsContent value="chat">
-            <Chatbot lang={(i18n.language || 'en').split('-')[0]} />
-          </TabsContent>
-        </Tabs>
+      {/* Content */}
+      <div className="p-8">
+        {/* Render content based on URL tab parameter */}
+        {activeTab === "risk" && <RiskDashboard location={location} />}
+        {activeTab === "disease" && <DiseaseDetection />}
+        {activeTab === "fertilizer" && <FertilizerRecommendation />}
+        {activeTab === "advisory" && <CropRecommendation />}
+        {activeTab === "chat" && <Chatbot lang={(i18n.language || 'en').split('-')[0]} />}
+        {/* Fallback if no tab matches */}
+        {!["risk", "disease", "fertilizer", "advisory", "chat"].includes(activeTab) && (
+          <div className="text-center py-8">
+            <p className="text-muted-foreground">Invalid tab: {activeTab}</p>
+          </div>
+        )}
       </div>
     </div>
   );

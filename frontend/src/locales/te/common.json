@@ -242,6 +242,8 @@
   "crop_recommendation": {
     "title": "నేల మరియు వాతావరణ సమాచారం",
     "description": "వ్యక్తిగత పంట సిఫార్సు కోసం మీ పొలం పరిస్థితులను నమోదు చేయండి",
+    "soil_nutrients": "నేల పోషకాలు",
+    "environmental_conditions": "పర్యావరణ పరిస్థితులు",
     "nitrogen": "నైట్రోజన్ (N)",
     "phosphorus": "ఫాస్ఫరస్ (P)",
     "potassium": "పొటాషియం (K)",

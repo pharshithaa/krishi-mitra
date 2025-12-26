@@ -10,9 +10,12 @@ import {
   Leaf,
   ChevronLeft,
   ChevronRight,
+  Languages,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { useTranslation } from "react-i18next";
 import { useState } from "react";
 
 const navItems = [
@@ -28,6 +31,8 @@ const AppSidebar = () => {
   const location = useLocation();
   const navigate = useNavigate();
   const [collapsed, setCollapsed] = useState(false);
+  const { t, i18n } = useTranslation();
+  const currentLang = (i18n.language || 'en').split('-')[0];
 
   const handleLogout = () => {
     localStorage.removeItem("access_token");
@@ -96,6 +101,37 @@ const AppSidebar = () => {
 
       {/* Bottom section */}
       <div className="p-4 space-y-2 border-t border-border/50 bg-muted/30">
+        {/* Language Switcher */}
+        {!collapsed ? (
+          <div className="mb-2">
+            <Select value={currentLang} onValueChange={(lng) => i18n.changeLanguage(lng)}>
+              <SelectTrigger className="w-full h-9">
+                <div className="flex items-center gap-2">
+                  <Languages className="w-4 h-4" />
+                  <SelectValue placeholder={t('lang.label')} />
+                </div>
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="en">{t('lang.en')}</SelectItem>
+                <SelectItem value="hi">{t('lang.hi')}</SelectItem>
+                <SelectItem value="mr">{t('lang.mr')}</SelectItem>
+                <SelectItem value="bn">{t('lang.bn')}</SelectItem>
+                <SelectItem value="te">{t('lang.te')}</SelectItem>
+                <SelectItem value="ta">{t('lang.ta')}</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        ) : (
+          <Button
+            variant="ghost"
+            size="sm"
+            className="w-full justify-center"
+            title={t('lang.label')}
+          >
+            <Languages className="w-4 h-4" />
+          </Button>
+        )}
+
         {/* Collapse toggle */}
         <Button
           variant="ghost"

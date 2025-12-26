@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from routers import auth, rag, weather, crop_predict, fertilizer_predict, crop_disease
+from middleware.translation_middleware import TranslationMiddleware
 
 app = FastAPI(
     title="Krishi Mitra Backend",
@@ -16,6 +17,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Add translation middleware (after CORS, before routes)
+app.add_middleware(TranslationMiddleware)
 
 # Include routers
 app.include_router(auth.router, prefix="/auth", tags=["auth"])

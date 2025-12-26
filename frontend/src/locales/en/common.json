@@ -257,6 +257,8 @@
   "crop_recommendation": {
     "title": "Soil & Climate Information",
     "description": "Enter your field conditions for personalized crop recommendation",
+    "soil_nutrients": "Soil Nutrients",
+    "environmental_conditions": "Environmental Conditions",
     "nitrogen": "Nitrogen (N)",
     "phosphorus": "Phosphorus (P)",
     "potassium": "Potassium (K)",
