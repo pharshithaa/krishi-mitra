@@ -220,6 +220,8 @@
   "crop_recommendation": {
     "title": "মাটি ও জলবায়ু তথ্য",
     "description": "ব্যক্তিগত ফসল সুপারিশের জন্য আপনার ক্ষেতের অবস্থা প্রবেশ করান",
+    "soil_nutrients": "মাটির পুষ্টি উপাদান",
+    "environmental_conditions": "পরিবেশগত অবস্থা",
     "nitrogen": "নাইট্রোজেন (N)",
     "phosphorus": "ফসফরাস (P)",
     "potassium": "পটাশিয়াম (K)",
